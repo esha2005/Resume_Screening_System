@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resume Screening System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="page">
+    <section class="card">
+        <header class="card-header">
+            <h1>Resume Screening</h1>
+            <p class="muted">Paste the job description and upload a candidate's resume (PDF) to get a match score.</p>
+        </header>
+
+        <form action="/" method="POST" enctype="multipart/form-data" class="form">
+
+            <label class="label">Job Description</label>
+            <textarea name="job_description" placeholder="Paste job description here..." required class="input textarea"></textarea>
+
+            <label class="label">Upload Resume (PDF)</label>
+            <div class="file-row">
+                <div class="file-input-wrapper">
+                    <input id="resume" type="file" name="resume" accept="application/pdf" required class="input file-input visually-hidden">
+                    <button type="button" class="btn secondary file-btn" id="fileSelectBtn">Choose File</button>
+                    <span class="file-name" id="fileName">No file chosen</span>
+                </div>
+                <button class="btn primary" type="submit">Analyze Resume</button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <span class="result-badge">{{ result }}</span>
+        </div>
+        {% endif %}
+
+        {% if suggestions and suggestions|length > 0 %}
+        <section class="suggestions">
+            <h3 style="margin-top:18px">How to improve this resume</h3>
+            <ul>
+            {% for s in suggestions %}
+                <li>{{ s }}</li>
+            {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <footer class="card-footer muted">Tip: Make sure the resume is a searchable PDF or contains legible text for best results.</footer>
+    </section>
+
+   
+
+</main>
+
+ <footer class="main-footer">
+    <p>“📄✨ Your resume holds the story — our AI reveals the potential.”</p>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const fileInput = document.getElementById('resume');
+    const btn = document.getElementById('fileSelectBtn');
+    const nameSpan = document.getElementById('fileName');
+    const wrapper = document.querySelector('.file-input-wrapper');
+
+    btn.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+        const f = fileInput.files[0];
+        if (f) nameSpan.textContent = f.name;
+        else nameSpan.textContent = 'No file chosen';
+    });
+
+    // Drag & drop support
+    if (wrapper) {
+        ['dragenter', 'dragover'].forEach(evt => wrapper.addEventListener(evt, e => { e.preventDefault(); wrapper.classList.add('dragover'); }));
+        ['dragleave', 'drop'].forEach(evt => wrapper.addEventListener(evt, e => { e.preventDefault(); wrapper.classList.remove('dragover'); }));
+
+        wrapper.addEventListener('drop', (e) => {
+            const dt = e.dataTransfer;
+            if (dt && dt.files && dt.files.length) {
+                fileInput.files = dt.files;
+                const f = fileInput.files[0];
+                nameSpan.textContent = f ? f.name : 'No file chosen';
+            }
+        });
+    }
+});
+</script>
+
+
+
+
+</body>
+</html>

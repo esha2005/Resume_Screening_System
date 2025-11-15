@@ -1,0 +1,12 @@
+scikit-learn
+pandas
+numpy
+spacy
+streamlit
+joblib
+
+Flask
+PyMuPDF
+pytesseract
+Pillow
+gunicorn

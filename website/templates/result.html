@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Match Score: {{ score }}</h2>
+
+        {% if score >= 0.75 %}
+            <p class="success">Strong Match</p>
+        {% elif score >= 0.50 %}
+            <p class="warning">Moderate Match</p>
+        {% else %}
+            <p class="error">Weak Match</p>
+        {% endif %}
+
+        <a class="btn" href="/">Go Home</a>
+    </div>
+
+</body>
+</html>

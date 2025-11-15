@@ -1,0 +1,1 @@
+I am a Machine Learning Engineer with skills in Python, data preprocessing, NLP, deep learning, and model deployment. Worked on projects involving classification, regression, text processing, and recommendation systems.
